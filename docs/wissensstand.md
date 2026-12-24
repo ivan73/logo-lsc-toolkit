@@ -1,0 +1,37 @@
+# Wissensstand
+
+Gemeinsames Protokoll für alle, die hier weiterarbeiten, ob KI oder Mensch. Neue Zeilen unten anfügen.
+Widerlegtes nicht löschen, sondern auf **widerlegt** setzen und den neuen Befund ergänzen.
+
+**Belegstufen:** `simuliert` = in LOGO!Soft geöffnet und simuliert · `gelesen` = an echten Dateien abgelesen ·
+`vermutet` = nur plausibel · `widerlegt` = stimmt nicht
+
+## Befunde
+
+| Nr. | Befund | Beleg |
+|---|---|---|
+| 1 | V8.2-Dateien sind ein unverschlüsselter Java-Strom, bytegleich wieder schreibbar | gelesen |
+| 2 | Normal gespeicherte Dateien aus V8.3 und V9.0 sind nach dem Kopf verschlüsselt | gelesen |
+| 3 | Mit einem V8.2-Export als Vorlage erzeugte Pläne öffnet LOGO!Soft V9.0 | simuliert |
+| 4 | Die letzte Zahl im Kopf ist die Anzahl der Zeichenobjekte | simuliert |
+| 5 | Negation ist nur `fNegated` am Eingang | simuliert |
+| 6 | Zeiten stehen in Millisekunden, auch bei der Einheit Minuten | simuliert |
+| 7 | `fSimulationType` bestimmt die Simulationsart | widerlegt |
+| 8 | `fSwitchMode` bestimmt die Simulationsart (0, 1, 2, 8) | gelesen |
+| 9 | Leitungen nach rechts mit Umweg vereinfacht LOGO!Soft, nach links nicht | simuliert |
+| 10 | Ziel eines Parameterverweises ist `fReferenceItem.fParameter.fBlock` | gelesen |
+| 11 | UDF-Ausgänge laufen über `DeputyBlock` | gelesen |
+| 12 | Unverschlüsselte Dateien mit Programmversion 8.3 bis 9.0 entstehen durch „Speichern als V8.2“ | an eigenen Dateien gelesen, als Erklärung für fremde vermutet |
+| 13 | Einheit einer Zeit ist die Klasse von `fParamTime`, Stunden ebenfalls in Millisekunden | Minuten gelesen, Stunden vermutet |
+| 14 | Relais, Merker, Zähler, Schwellwert und Verstärker lassen sich aus älteren Dateien übernehmen | vermutet, Test in LOGO!Soft offen |
+| 15 | Feldnummern in `fBlockResource`: M 10, AI 11, AM 16, X 20 | gelesen (LOGO! 7), für LOGO! 8 vermutet |
+
+## Offene Fragen
+
+| Frage | Was hilft |
+|---|---|
+| Wie sind Werte von Wochen-, Jahres- und astronomischer Uhr kodiert? | V8.2-Datei mit eingestellten, bekannten Werten |
+| Vorlagen für Relais, Merker, Zähler, Schwellwert, Komparator, Verstärker fehlen im Repo (Code ist fertig) | V8.2-Datei mit je einem Block |
+| Meldetext, PI-Regler, Arithmetik, MUX schreiben | V8.2-Datei mit bekannten Werten |
+| Bedeutung der zweiten Zahl im Kopf und von `fAllocatedTimer`, `fData`, `fParameter` | Dateien vergleichen, die sich in genau einem Punkt unterscheiden |
+| Aufbau von `.lld`, `.lnp`, `.mnp` | kleine Beispieldateien |
