@@ -25,6 +25,9 @@ Widerlegtes nicht löschen, sondern auf **widerlegt** setzen und den neuen Befun
 | 13 | Einheit einer Zeit ist die Klasse von `fParamTime`, Stunden ebenfalls in Millisekunden | Minuten gelesen, Stunden vermutet |
 | 14 | Relais, Merker, Zähler, Schwellwert und Verstärker lassen sich aus älteren Dateien übernehmen | vermutet, Test in LOGO!Soft offen |
 | 15 | Feldnummern in `fBlockResource`: M 10, AI 11, AM 16, X 20 | gelesen (LOGO! 7), für LOGO! 8 vermutet |
+| 16 | Geräte einer Datei auf eine höhere Version umstellen geht in LOGO!Soft immer, zurück nur ohne neuere Funktionen | Angabe eines Anwenders aus der Praxis |
+| 17 | Ein V8.2-Export aus V9.0 benutzt schon das Datenmodell von V9.0. Felder neuerer Geräte sind vorhanden, aber leer (`null`), zum Beispiel `cloudTransferSetting`, `lcdMessageGlobalInfo`, `tagTableInfo`, `watchTableInfo` | gelesen |
+| 18 | Das Gerät ist eine Klasse in `fHardware`. Jedes neuere Gerät erbt vom älteren: ... `Logo6` → `Logo7` → `Logo8` → `Logo8Update1` | gelesen |
 
 ## Offene Fragen
 
@@ -35,3 +38,10 @@ Widerlegtes nicht löschen, sondern auf **widerlegt** setzen und den neuen Befun
 | Meldetext, PI-Regler, Arithmetik, MUX schreiben | V8.2-Datei mit bekannten Werten |
 | Bedeutung der zweiten Zahl im Kopf und von `fAllocatedTimer`, `fData`, `fParameter` | Dateien vergleichen, die sich in genau einem Punkt unterscheiden |
 | Aufbau von `.lld`, `.lnp`, `.mnp` | kleine Beispieldateien |
+| Welche Gerätearten und Dateitypen speichert V8.3+ unverschlüsselt? Zuerst `.lma` prüfen, die Siemens-Hilfe nennt nur Schaltpläne, `.snp` und `.wnp` als verschlüsselt | dieselbe kleine Schaltung je Gerät und Dateityp speichern, Dateianfang vergleichen |
+| Wie heißen die Geräteklassen nach `Logo8Update1`? | unverschlüsselte Datei mit neuerem Gerät |
+
+## Umgang mit V8.3 und neuer
+
+Ziel ist, neuere Geräte und Funktionen **über unverschlüsselte Dateien** zu unterstützen, die LOGO!Soft selbst schreibt.
+Entschlüsseln, Schlüssel suchen oder LOGO!Soft dekompilieren gehört nicht dazu.
