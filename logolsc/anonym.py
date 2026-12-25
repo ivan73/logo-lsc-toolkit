@@ -3,6 +3,7 @@
 Aufruf: python -m logolsc.anonym datei.lsc [weitere.lsc ...]   (überschreibt die Dateien!)
 
 Ersetzt Benutzer, Ersteller, Firmen- und Projektangaben, Speicherpfade und Zeitstempel.
+Uhr-Blöcke enthalten im Datumsformat weiterhin den Erstellzeitpunkt der Datei und die Zeitzone.
 Kommentare, Meldetexte und Anschlussnamen bleiben stehen und müssen von Hand geprüft werden.
 """
 import re

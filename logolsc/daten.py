@@ -35,6 +35,7 @@ FUNKTIONEN = {
     "VERSTAERKER": ("AmplifierBlock", 12, 0, False),
     "SELBSTHALTERELAIS": ("LatchingRelayBlock", 12, 1, True),
     "STROMSTOSSRELAIS": ("PulseRelayBlock", 12, 1, True),
+    "MELDETEXT": ("MessageBlock", 12, 0, False),
 }
 
 # Klemmen: Kürzel -> (Klasse, Index in WiringDiagram.fBlockResource, höchste Nummer)

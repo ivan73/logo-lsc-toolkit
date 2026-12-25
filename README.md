@@ -48,7 +48,7 @@ Funktionsplan (`Plan`):
 
 - `leitung(von, nach, eingang)`: Eingang als Nummer ab 1 oder als Name (`"Trg"`, `"S"`, `"R"`, `"Cnt"`, `"Ax"`), dazu `negiert=True`.
 - `zeiten` in Millisekunden bis 99:59 h, die Einheit wird passend gewählt. `remanent=True` schaltet Remanenz ein.
-- `werte` für Zähler, Schwellwert, Komparator, Verstärker und Stromstoßrelais, siehe `Plan.block`.
+- `werte` für Zähler, Schwellwert, Komparator, Verstärker, Stromstoßrelais, Wochenschaltuhr und Meldetext, siehe `Plan.block`.
 - `pruefe()` meldet offene Eingänge, unbenutzte Ausgänge und überschrittene Grenzen der LOGO! 8.
 - `Plan(weitere=["eigene.lsc"])` holt Musterblöcke aus einer eigenen Datei, ohne sie ins Repo zu legen.
 
@@ -78,11 +78,12 @@ p.speichere("motor.lld")
 | Treppenlicht, Zufallsgenerator | erzeugbar mit Zeiten, neue Zeiten noch nicht simuliert |
 | Komfortschalter, flankengetriggertes Wischrelais, Stoppuhr | nur mit Vorgabewerten |
 | Selbsthalterelais, Stromstoßrelais, Merker, Zähler, Analogeingang, Analogmerker, Schwellwert, Komparator, Verstärker | erzeugbar |
-| Wochen-, Jahres-, astronomische Uhr | nur mit Vorgabewerten |
+| Wochenschaltuhr, Meldetext mit festem Text | erzeugbar, noch nicht simuliert |
+| Jahres-, astronomische Uhr | nur mit Vorgabewerten |
 | Kontaktplan: Kontakte, Parallelzweige, Spulen, Merker, Einschaltverzögerung | erzeugbar |
-| Meldetext, PI-Regler, Arithmetik, MUX, UDF | nur lesbar |
+| Werte im Meldetext, PI-Regler, Arithmetik, MUX, UDF | nur lesbar |
 
-Alle Beispiele liefen mit gleicher Schaltung und gleichen Werten in der Simulation von LOGO!Soft.
+Alle Beispiele außer `wochenschaltuhr` liefen mit gleicher Schaltung und gleichen Werten in der Simulation von LOGO!Soft.
 Die Dateien in `beispiele/` wurden danach mit den bereinigten Vorlagen neu erzeugt.
 
 ## Neue Blöcke ergänzen

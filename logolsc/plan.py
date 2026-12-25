@@ -9,7 +9,8 @@ from .stream import (Obj, lade, schreibe, feld, setze, klasse, elemente, text)
 
 VORLAGEN = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "vorlagen")
 BASIS = "timer.lsc"
-BIBLIOTHEK = ["grundfunktionen.lsc", "zeitfunktionen.lsc", "eingaenge.lsc", "relais_analog.lsc"]
+BIBLIOTHEK = ["grundfunktionen.lsc", "zeitfunktionen.lsc", "eingaenge.lsc", "relais_analog.lsc",
+              "meldetext.lsc"]
 
 
 
@@ -37,6 +38,31 @@ def _fuelle(vektor, eintraege):
 
 def _figuren(bf, art=None):
     return [f for f in elemente(feld(bf, "fFigures")) if art is None or klasse(f) == art]
+
+
+TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
+MAX_MELDUNGEN = 50
+
+
+def tage_liste(tage):
+    """"Mo-Fr", "Sa", "Mo,Mi,Fr" oder "taeglich" -> Positionen 0 (Mo) bis 6 (So)"""
+    if tage == "taeglich":
+        return list(range(7))
+    r = set()
+    for teil in tage.replace(" ", "").split(","):
+        a, _, z = teil.partition("-")
+        if a not in TAGE or (z or a) not in TAGE:
+            raise ValueError("Unbekannte Tage: %s, erlaubt sind %s" % (tage, ", ".join(TAGE)))
+        i, j = TAGE.index(a), TAGE.index(z or a)
+        r |= set(range(i, j + 1)) if i <= j else set(range(i, 7)) | set(range(j + 1))
+    return sorted(r)
+
+
+def uhrzeit(t):
+    m = re.fullmatch(r"([01]?\d|2[0-3]):([0-5]\d)", t)
+    if not m:
+        raise ValueError("Ungültige Uhrzeit: %s" % t)
+    return (int(m.group(1)) * 60 + int(m.group(2))) * 60000
 
 
 def _name(name):
@@ -185,6 +211,9 @@ class Plan:
         sim:    für I: schalter, schliesser, oeffner, frequenz.
         werte:  ZAEHLER ein/aus/start, SCHWELLWERT und KOMPARATOR ein/aus, VERSTAERKER gain/offset,
                 STROMSTOSSRELAIS vorrang ("RS" oder "SR").
+                WOCHENSCHALTUHR nocken: bis zu 3 mal (tage, ein, aus), etwa ("Mo-Fr", "07:30", "16:45").
+                None statt einer Uhrzeit heißt: dieser Nocken schaltet nur ein oder nur aus.
+                MELDETEXT zeilen: bis zu 6 Texte mit höchstens 32 Zeichen, prio 0 bis 127.
         """
         if name in self.bloecke:
             raise ValueError("%s gibt es schon" % name)
@@ -308,6 +337,10 @@ class Plan:
                 raise ValueError("%s: vorrang ist RS oder SR" % name)
             setze(par, "fPreference", text(v)), setze(par, "fState", False), setze(par, "fTriggerOld", False)
             zeilen = [v, rt]
+        elif kl == "ClockBlock":
+            zeilen = self._nocken(b, name, werte.pop("nocken", ()))
+        elif kl == "MessageBlock":
+            zeilen = self._meldung(par, name, werte.pop("zeilen", ()), self._ganz(name, werte, "prio", 0, 0, 127))
         if werte:
             raise ValueError("%s: unbekannte Werte %s" % (name, sorted(werte)))
         if zeilen:
@@ -318,6 +351,52 @@ class Plan:
                     setze(f, n, x)
                 for n in ("fOriginY", "fOriginY100"):
                     setze(f, n, y + hoehe)
+
+    @staticmethod
+    def _nocken(b, name, nocken):
+        if len(nocken) > 3:
+            raise ValueError("%s: höchstens 3 Nocken" % name)
+        zeilen = ["+"]
+        cams = [feld(c, "fParameter") for c in feld(b, "fInConnectors").v]
+        for cam, n in zip(cams, list(nocken) + [None] * (3 - len(nocken))):
+            tage, ein, aus = ([], None, None) if n is None else (tage_liste(n[0]), n[1], n[2])
+            if n is not None and ein is None and aus is None:
+                raise ValueError("%s: Nocken ohne Uhrzeit" % name)
+            if ein and aus and uhrzeit(aus) <= uhrzeit(ein):
+                raise ValueError("%s: Aus liegt vor Ein. Über Mitternacht zwei Nocken nehmen, "
+                                 "einen nur mit Ein und einen nur mit Aus." % name)
+            modus = next(m for m in feld(cam, "fAvailableModes").v if klasse(m) == "ModeUniversal")
+            tag = [2, 3, 4, 5, 6, 7, 1]     # Kalendertage: Sonntag ist 1
+            setze(modus, "fLogoMode", sum(1 << (tag[i] - 1) for i in tage))
+            feld(modus, "fDays").v[:] = [tag[i] for i in tage]
+            setze(cam, "fCurrentMode", 11)
+            zeilen.append("".join("MTWTFSS"[i] if i in tage else "-" for i in range(7)))
+            for f, t in (("fOnTime", ein), ("fOffTime", aus)):
+                u = feld(cam, f)
+                setze(u, "fTime", uhrzeit(t) if t else 0), setze(u, "fInactive", not t)
+                ms = uhrzeit(t) // 60000 if t else 0
+                zeilen.append("%02d:%02dh" % (ms // 60, ms % 60) if t else "--:--")
+        return zeilen + ["Pulse=N"]
+
+    def _meldung(self, par, name, texte, prio):
+        if not 1 <= len(texte) <= 6:
+            raise ValueError("%s: 1 bis 6 Zeilen" % name)
+        nummer = sum(a == "MELDETEXT" for a in self.arten.values()) - 1
+        if nummer >= MAX_MELDUNGEN:
+            raise ValueError("%s: höchstens %d Meldetexte" % (name, MAX_MELDUNGEN))
+        setze(par, "fMsgNumber", nummer), setze(feld(par, "fPriority"), "value", prio)
+        lin = feld(feld(par, "fMessageRTFs").v[0], "fMessageLineRTF").v
+        for i, zeile in enumerate(lin):
+            t = texte[i] if i < len(texte) else ""
+            if len(t) > 32 or any(not 32 <= ord(c) <= 255 or 127 <= ord(c) < 160 for c in t):
+                raise ValueError("%s: Zeile %d hat über 32 Zeichen oder Zeichen außerhalb von ISO 8859-1" % (name, i + 1))
+            c = feld(zeile, "fContents").v
+            c[:] = [ord(x) for x in t.ljust(32)] + [0] * (len(c) - 32)
+            for f in ("fBarInfo", "fIONameInfo"):   # Platzhalter der Vorlage entfernen
+                m = feld(zeile, f)
+                m.ann["java.util.HashMap"][:] = [struct.pack(">II", 16, 0)]
+                setze(m, "threshold", 0)
+        return ["Prio = %d" % prio, "Quit = off", "Text1: enabled", "Text2: disabled"]
 
     @staticmethod
     def _ganz(name, werte, k, vorgabe, kl, gr):
@@ -434,7 +513,7 @@ class Plan:
             if offen and all(feld(c, "fPreviousConnector") is None for c in offen):
                 hinweise.append("%s: kein Eingang verbunden" % n)
             aus = feld(b, "fOutConnectors")
-            if _name(n)[0] not in ("Q", "X", "M", "AM") and aus and not any(
+            if _name(n)[0] not in ("Q", "X", "M", "AM") and klasse(b) != "MessageBlock" and aus and not any(
                     elemente(feld(c, "fNextConnectors")) for c in aus.v):
                 hinweise.append("%s: Ausgang nicht verwendet" % n)
         for was, ist, max_ in (("Blöcke", len(arten), MAX_BLOECKE), ("Programmbytes", bytes_, MAX_BYTES),

@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 from logolsc import Plan, lade, dumps, feld, VerschluesseltError
-from logolsc.plan import zeit_text
+from logolsc.plan import zeit_text, tage_liste
 from logolsc.anonym import funde
 from logolsc.kontaktplan import Kontaktplan, SCHIENE
 from logolsc.zeige import netzliste, strompfade
@@ -53,7 +53,7 @@ class Test(unittest.TestCase):
                 self.assertEqual(dumps(d.kopf, d.oben), fh.read(), p)
 
     def test_beispiele_aktuell_und_sauber(self):
-        for n in ("staffelanlauf", "stern_dreieck", "zeitfunktionen", "relais_analog", "komparator"):
+        for n in ("staffelanlauf", "stern_dreieck", "zeitfunktionen", "relais_analog", "komparator", "wochenschaltuhr"):
             with tempfile.TemporaryDirectory() as t:
                 ziel = os.path.join(t, "x.lsc")
                 importlib.import_module("beispiele." + n).baue().speichere(ziel)
@@ -131,6 +131,37 @@ class Test(unittest.TestCase):
         self.assertRaises(ValueError, p.leitung, "I1", "B1", "Trg")
         p.leitung("I1", "B1", 1)
         self.assertRaises(ValueError, p.leitung, "I1", "B1", 1)
+
+    def test_uhr_und_meldetext(self):
+        with tempfile.TemporaryDirectory() as t:
+            ziel = os.path.join(t, "x.lsc")
+            p = importlib.import_module("beispiele.wochenschaltuhr").baue()
+            self.assertEqual(p.pruefe(), ([], []))
+            p.speichere(ziel)
+            d = lade(ziel)
+        kl = lambda n: [o for o in d.alle if o.k == "obj" and o.cd.name.endswith("." + n)]
+        uhr = kl("ClockBlock")[0]
+        werte = []
+        for c in feld(uhr, "fInConnectors").v:
+            cam = feld(c, "fParameter")
+            m = feld(cam, "fAvailableModes").v[feld(cam, "fCurrentMode")]
+            werte.append((feld(m, "fLogoMode"), feld(m, "fDays").v,
+                          feld(feld(cam, "fOnTime"), "fTime"), feld(feld(cam, "fOffTime"), "fTime"),
+                          feld(feld(cam, "fOnTime"), "fInactive")))
+        self.assertEqual(werte, [(62, [2, 3, 4, 5, 6], 27000000, 60300000, False),
+                                 (64, [7], 32400000, 43200000, False), (0, [], 0, 0, True)])
+        m = kl("MessageParameter")
+        self.assertEqual(sorted((feld(x, "fMsgNumber"), feld(feld(x, "fPriority"), "value")) for x in m), [(0, 5), (1, 1)])
+        texte = ["".join(map(chr, feld(z, "fContents").v[:32])).rstrip() for z in kl("MessageLineRTF")]
+        self.assertEqual([x for x in texte if x], ["Pumpe läuft", "Automatik", "Pumpe steht", "Sperrzeit"])
+
+    def test_uhr_falsche_eingaben(self):
+        for i, n in enumerate(([("Mo-Fr", "16:00", "07:00")], [("Montag", "07:00", "08:00")], [("Mo", "24:00", None)],
+                               [("Mo", None, None)], [("Mo", "07:00", "08:00")] * 4)):
+            self.assertRaises(ValueError, Plan().block, "B1", "WOCHENSCHALTUHR", werte=dict(nocken=n))
+        for w in (dict(zeilen=[]), dict(zeilen=["x" * 33]), dict(zeilen=["Preis €"]), dict(zeilen=["a"], prio=128)):
+            self.assertRaises(ValueError, Plan().block, "B1", "MELDETEXT", werte=w)
+        self.assertEqual(tage_liste("Fr-Mo"), [0, 4, 5, 6])
 
     def test_hinweis_auf_offene_bloecke(self):
         _, h = Plan().block("B1", "UND").pruefe()

@@ -79,6 +79,26 @@ müssen dazu passen: innerer Wert × Gain / 100 + Offset. Schwellen stehen doppe
 | Schwellwertschalter | `fTrigger`/`fLowTrigger` und `fOnTrigger`/`fOffTrigger` |
 | Komparator | `fOn`/`fOff` und `fOnTrigger`/`fOffTrigger` |
 
+### Wochenschaltuhr
+
+`ClockBlock` hat drei Parametereingänge `No 1` bis `No 3`, jeder mit einem `CamParameter`:
+
+| Feld | Bedeutung |
+|---|---|
+| `fCurrentMode` | 11 = `ModeUniversal`, freie Wahl der Tage |
+| `fAvailableModes[11].fLogoMode` | Bitmaske: So 1, Mo 2, Di 4, Mi 8, Do 16, Fr 32, Sa 64 |
+| `fAvailableModes[11].fDays` | dieselben Tage als Zahlen, So 1 bis Sa 7 |
+| `fOnTime`, `fOffTime` | `fTime` in ms ab Mitternacht, `fInactive` = true für `--:--` |
+
+### Meldetext
+
+`MessageBlock`, Eingang `P` → `MessageParameter`: `fMsgNumber` fortlaufend ab 0, `fPriority` als `Integer`, `fReceipt` = Quittierung.
+`fMessageRTFs` enthält zwei `MessageText` mit je 6 Zeilen (`MessageLineRTF`). `fContents` sind 45 Zahlen:
+32 Zeichencodes (ISO 8859-1, mit Leerzeichen aufgefüllt), danach Nullen.
+
+Platzhalter für Werte stehen als Steuercodes im Text: 21 leitet einen Blockparameter ein, 20 den Zustand eines
+Ein- oder Ausgangs, dessen zwei Texte in `fIONameInfo` liegen. Die folgenden Zahlen sind noch nicht gesichert.
+
 ### Blöcke aus älteren Dateien
 
 Blöcke aus älteren Dateien haben fast denselben Aufbau. Beim Übernehmen: fehlende Felder mit `null`/0 auffüllen (bekannt:
