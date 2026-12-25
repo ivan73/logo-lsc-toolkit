@@ -79,10 +79,10 @@ p.speichere("motor.lld")
 | Komfortschalter, flankengetriggertes Wischrelais, Stoppuhr | nur mit Vorgabewerten |
 | Selbsthalterelais, Stromstoßrelais, Merker, Zähler, Analogeingang, Analogmerker, Schwellwert, Komparator, Verstärker | erzeugbar |
 | Wochen-, Jahres-, astronomische Uhr | nur mit Vorgabewerten |
-| Kontaktplan: Kontakte, Parallelzweige, Spulen, Merker, Einschaltverzögerung | erzeugbar, noch nicht in LOGO!Soft simuliert |
+| Kontaktplan: Kontakte, Parallelzweige, Spulen, Merker, Einschaltverzögerung | erzeugbar |
 | Meldetext, PI-Regler, Arithmetik, MUX, UDF | nur lesbar |
 
-Alle Funktionspläne liefen mit gleicher Schaltung und gleichen Werten in der Simulation von LOGO!Soft.
+Alle Beispiele liefen mit gleicher Schaltung und gleichen Werten in der Simulation von LOGO!Soft.
 Die Dateien in `beispiele/` wurden danach mit den bereinigten Vorlagen neu erzeugt.
 
 ## Neue Blöcke ergänzen

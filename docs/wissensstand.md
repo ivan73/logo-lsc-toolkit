@@ -39,7 +39,7 @@ Widerlegtes nicht löschen, sondern auf **widerlegt** setzen und den neuen Befun
 | 27 | `.lgo` ist reiner Text (Windows-1252, eine Angabe je Zeile), auch bei Gerät 9: Zahlen, dann Texte wie Merkernamen | gelesen |
 | 28 | `.lgo` ist das alte Format von LOGO!Soft Standard, ohne Blockpositionen und laut Hilfe für 0BA8 und neuer nicht unterstützt | Siemens-Hilfe 04/2026, S. 60 und 62, zitiert nach SmailG/plc-programming |
 | 29 | Eine für Gerät 9 gespeicherte `.lgo` wird beim Öffnen zu Gerät 0BA1, die Blockpositionen fehlen. Als Weg zu neueren Geräten unbrauchbar | in LOGO!Soft geprüft |
-| 30 | Kontaktpläne schreiben: Schließer, Öffner, Parallelzweige, Spule, negierte Spule, Merker, Einschaltverzögerung | nachgerechnet, Test in LOGO!Soft offen |
+| 30 | Kontaktpläne schreiben: Schließer, Öffner, Parallelzweige, Spule, negierte Spule, Merker, Einschaltverzögerung | simuliert |
 
 ## Offene Fragen
 
