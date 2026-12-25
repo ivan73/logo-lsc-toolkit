@@ -111,6 +111,20 @@ Analoge Arithmetik: `operator` 0 = +, 1 = −, 2 = ×, 3 = ÷; `opPRI` = Rangfol
 (`fInDeputies`, `fOutDeputies`): Die Quelle einer Leitung ist der Deputy, nicht der UDF-Block selbst.
 UDFs haben eigene Nummern, B2 und UDF 2 können gleichzeitig vorkommen.
 
+## Kontaktplan (.lld)
+
+Rahmen und Kopf wie bei `.lsc`. Abgelesen an der kleinsten Schaltung: I1 als Kontakt auf Q1 als Spule.
+
+| Objekt | Rolle |
+|---|---|
+| `LogoDrawingKOP`, `WiringDiagramKop` | ersetzen `LogoDrawing` und `WiringDiagram` |
+| `LeftPowerRailBlock`, `LeftPowerRailFigure` | linke Stromschiene, erstes Zeichenobjekt |
+| `ContactBlock` | Kontakt. `fValueSourceInConnector` zeigt auf die Klemme (`InputBlock`) |
+| `CoilBlock` | Spule. `fReferencedOutputBlock` zeigt auf die Klemme (`OutputBlock`) |
+
+Leitungen laufen Stromschiene → Kontakt → Spule. Die Klemmen selbst werden nicht gezeichnet und stehen nicht in `fBlockVector`.
+In `fBlockResource` sind alle Klemmen als belegt markiert.
+
 ## Zeichnen
 
 - Koordinaten beziehen sich auf die linke obere Ecke des Blocks (24 × 34).

@@ -35,6 +35,9 @@ Widerlegtes nicht löschen, sondern auf **widerlegt** setzen und den neuen Befun
 | 23 | Gerätenamen in `.lma`: `Logo8Update4UDF` = 8.4, `Logo9UDF` = 9. Die Klassen heißen demnach wohl `Logo8Update4` und `Logo9` | Name gelesen, Klasse vermutet |
 | 24 | Gerät 8.4 als V8.2 gespeichert: Gerät wird auf `Logo8Update1` umgesetzt, keine neueren Klassen in der Datei | gelesen |
 | 25 | Die Zahl nach dem Kopf verschlüsselter Dateien (`83 00`, `84 00`, `90 01`) ist die Geräteversion, nicht die Programmversion | vermutet |
+| 26 | Kontaktplan `.lld`, als V8.2 gespeichert, ist offen und bytegleich wieder schreibbar. Gleicher Aufbau wie `.lsc`, dazu eigene KOP-Klassen, siehe [format.md](format.md) | gelesen |
+| 27 | `.lgo` ist reiner Text (Windows-1252, eine Angabe je Zeile), auch bei Gerät 9: Zahlen, dann Texte wie Merkernamen | gelesen |
+| 28 | `.lgo` ist das alte Format von LOGO!Soft Standard, ohne Blockpositionen und laut Hilfe für 0BA8 und neuer nicht unterstützt | Siemens-Hilfe 04/2026, S. 60 und 62, zitiert nach SmailG/plc-programming |
 
 ## Offene Fragen
 
@@ -43,7 +46,9 @@ Widerlegtes nicht löschen, sondern auf **widerlegt** setzen und den neuen Befun
 | Wie sind Werte von Wochen-, Jahres- und astronomischer Uhr kodiert? | V8.2-Datei mit eingestellten, bekannten Werten |
 | Meldetext, PI-Regler, Arithmetik, MUX schreiben | V8.2-Datei mit bekannten Werten |
 | Bedeutung der zweiten Zahl im Kopf und von `fAllocatedTimer`, `fData`, `fParameter` | Dateien vergleichen, die sich in genau einem Punkt unterscheiden |
-| Aufbau von `.lld`, `.lnp`, `.mnp` | kleine Beispieldateien |
+| Kontaktplan schreiben: Öffner, parallele Zweige, Merker, Zeiten | V8.2-`.lld` mit diesen Elementen |
+| Lässt sich eine `.lgo` für Gerät 8 oder neuer wieder öffnen, und bleibt die Schaltung erhalten? | speichern, schließen, wieder öffnen |
+| Aufbau von `.lnp`, `.mnp` | kleine Beispieldateien |
 | Ist `.lma` für Gerät 8.2 oder älter lesbar? | UDF mit solchem Gerät speichern |
 | Aufbau der Geräteklassen nach `Logo8Update1` (Felder und `serialVersionUID`) | nur aus einer unverschlüsselten Datei ablesbar, bisher keine bekannt |
 
@@ -52,5 +57,5 @@ Widerlegtes nicht löschen, sondern auf **widerlegt** setzen und den neuen Befun
 Ziel ist, neuere Geräte und Funktionen **über unverschlüsselte Dateien** zu unterstützen, die LOGO!Soft selbst schreibt.
 Entschlüsseln, Schlüssel suchen oder LOGO!Soft dekompilieren gehört nicht dazu.
 
-Stand 25.12.2026: Kein geprüfter Dateityp für Geräte ab 8.3 ist offen lesbar. Eine eigene Datei mit neuerem Gerät lässt sich deshalb nicht
+Stand 25.12.2026: Kein geprüfter Dateityp für Geräte ab 8.3 ist offen lesbar, außer dem veralteten `.lgo`. Eine eigene Datei mit neuerem Gerät lässt sich deshalb nicht
 bauen, weil für die Geräteklasse Felder und Kennung fehlen. Weg für neuere Geräte: als V8.2 erzeugen, in LOGO!Soft öffnen, Gerät umstellen.
