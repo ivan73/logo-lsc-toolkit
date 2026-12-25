@@ -40,8 +40,8 @@ Widerlegtes nicht löschen, sondern auf **widerlegt** setzen und den neuen Befun
 | 28 | `.lgo` ist das alte Format von LOGO!Soft Standard, ohne Blockpositionen und laut Hilfe für 0BA8 und neuer nicht unterstützt | Siemens-Hilfe 04/2026, S. 60 und 62, zitiert nach SmailG/plc-programming |
 | 29 | Eine für Gerät 9 gespeicherte `.lgo` wird beim Öffnen zu Gerät 0BA1, die Blockpositionen fehlen. Als Weg zu neueren Geräten unbrauchbar | in LOGO!Soft geprüft |
 | 30 | Kontaktpläne schreiben: Schließer, Öffner, Parallelzweige, Spule, negierte Spule, Merker, Einschaltverzögerung | simuliert |
-| 31 | Wochenschaltuhr: Tage und Zeiten der Nocken, siehe [format.md](format.md) | gelesen, Schreiben noch nicht simuliert |
-| 32 | Meldetext: feste Texte, Nummer und Priorität | gelesen, Schreiben noch nicht simuliert |
+| 31 | Wochenschaltuhr: Tage und Zeiten der Nocken schreiben, siehe [format.md](format.md) | simuliert |
+| 32 | Meldetext: feste Texte, Nummer und Priorität schreiben | simuliert |
 | 33 | Platzhalter im Meldetext: Code 21 = Blockparameter, 20 = Zustand eines Ein-/Ausgangs | an je einem Beispiel in LOGO!Soft geprüft, Bedeutung der folgenden Zahlen vermutet |
 | 34 | Uhr-Blöcke enthalten im `SimpleDateFormat` den Erstellzeitpunkt der Datei und die Zeitzone | gelesen |
 

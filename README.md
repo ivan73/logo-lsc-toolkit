@@ -78,12 +78,12 @@ p.speichere("motor.lld")
 | Treppenlicht, Zufallsgenerator | erzeugbar mit Zeiten, neue Zeiten noch nicht simuliert |
 | Komfortschalter, flankengetriggertes Wischrelais, Stoppuhr | nur mit Vorgabewerten |
 | Selbsthalterelais, Stromstoßrelais, Merker, Zähler, Analogeingang, Analogmerker, Schwellwert, Komparator, Verstärker | erzeugbar |
-| Wochenschaltuhr, Meldetext mit festem Text | erzeugbar, noch nicht simuliert |
+| Wochenschaltuhr, Meldetext mit festem Text | erzeugbar |
 | Jahres-, astronomische Uhr | nur mit Vorgabewerten |
 | Kontaktplan: Kontakte, Parallelzweige, Spulen, Merker, Einschaltverzögerung | erzeugbar |
 | Werte im Meldetext, PI-Regler, Arithmetik, MUX, UDF | nur lesbar |
 
-Alle Beispiele außer `wochenschaltuhr` liefen mit gleicher Schaltung und gleichen Werten in der Simulation von LOGO!Soft.
+Alle Beispiele liefen mit gleicher Schaltung und gleichen Werten in der Simulation von LOGO!Soft.
 Die Dateien in `beispiele/` wurden danach mit den bereinigten Vorlagen neu erzeugt.
 
 ## Neue Blöcke ergänzen
