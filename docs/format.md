@@ -17,8 +17,8 @@ Stimmt die Anzahl im Kopf nicht mit den Objekten überein, ist die Datei falsch 
 
 ### Verschlüsselte Dateien
 
-Normal gespeicherte Dateien ab V8.3 sind verschlüsselt. Sie beginnen mit `77 71` statt `77 10`. Nach den vier Zahlen folgen
-vermutlich die Version (`83 00` = 8.3, `90 01` = 9.0) und dann Daten, die statistisch wie Zufall aussehen.
+Normal gespeicherte Dateien ab V8.3 sind verschlüsselt. Sie beginnen mit `77 71` statt `77 10`. Nach den vier Zahlen folgt
+vermutlich die Geräteversion (`83 00` = 8.3, `84 00` = 8.4, `90 01` = 9) und dann Daten, die statistisch wie Zufall aussehen.
 
 Eine neuere Version kann aber unverschlüsselt **als V8.2** speichern. In so einer Datei steht als Programmversion weiterhin
 die neue, zum Beispiel 9.0. Die Versionsangabe allein sagt also nichts über die Verschlüsselung, nur der Dateianfang.

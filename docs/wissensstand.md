@@ -28,7 +28,13 @@ Widerlegtes nicht löschen, sondern auf **widerlegt** setzen und den neuen Befun
 | 16 | Geräte einer Datei auf eine höhere Version umstellen geht in LOGO!Soft immer, zurück nur ohne neuere Funktionen | Angabe eines Anwenders aus der Praxis |
 | 17 | Ein V8.2-Export aus V9.0 benutzt schon das Datenmodell von V9.0. Felder neuerer Geräte sind vorhanden, aber leer (`null`), zum Beispiel `cloudTransferSetting`, `lcdMessageGlobalInfo`, `tagTableInfo`, `watchTableInfo` | gelesen |
 | 18 | Das Gerät ist eine Klasse in `fHardware`. Jedes neuere Gerät erbt vom älteren: ... `Logo6` → `Logo7` → `Logo8` → `Logo8Update1` | gelesen |
-| 19 | Komparator, Remanenz und eigene Treppenlichtzeiten schreiben | vermutet, Test in LOGO!Soft offen |
+| 19 | Remanenz und eigene Treppenlichtzeiten schreiben | vermutet, Test in LOGO!Soft offen |
+| 20 | Komparator schreiben | simuliert |
+| 21 | V9.0, Gerät 8.4: `.lsc` und `.lld` normal gespeichert sind verschlüsselt (Anfang `77 71`) | gelesen |
+| 22 | V9.0, Gerät 8.4 und 9: UDF-Dateien `.lma` sind XML mit lesbarem Gerätenamen, `Header` und `Body` sehen aber wie Zufall aus | gelesen, Verschlüsselung vermutet |
+| 23 | Gerätenamen in `.lma`: `Logo8Update4UDF` = 8.4, `Logo9UDF` = 9. Die Klassen heißen demnach wohl `Logo8Update4` und `Logo9` | Name gelesen, Klasse vermutet |
+| 24 | Gerät 8.4 als V8.2 gespeichert: Gerät wird auf `Logo8Update1` umgesetzt, keine neueren Klassen in der Datei | gelesen |
+| 25 | Die Zahl nach dem Kopf verschlüsselter Dateien (`83 00`, `84 00`, `90 01`) ist die Geräteversion, nicht die Programmversion | vermutet |
 
 ## Offene Fragen
 
@@ -38,10 +44,13 @@ Widerlegtes nicht löschen, sondern auf **widerlegt** setzen und den neuen Befun
 | Meldetext, PI-Regler, Arithmetik, MUX schreiben | V8.2-Datei mit bekannten Werten |
 | Bedeutung der zweiten Zahl im Kopf und von `fAllocatedTimer`, `fData`, `fParameter` | Dateien vergleichen, die sich in genau einem Punkt unterscheiden |
 | Aufbau von `.lld`, `.lnp`, `.mnp` | kleine Beispieldateien |
-| Welche Gerätearten und Dateitypen speichert V8.3+ unverschlüsselt? Zuerst `.lma` prüfen, die Siemens-Hilfe nennt nur Schaltpläne, `.snp` und `.wnp` als verschlüsselt | dieselbe kleine Schaltung je Gerät und Dateityp speichern, Dateianfang vergleichen |
-| Wie heißen die Geräteklassen nach `Logo8Update1`? | unverschlüsselte Datei mit neuerem Gerät |
+| Ist `.lma` für Gerät 8.2 oder älter lesbar? | UDF mit solchem Gerät speichern |
+| Aufbau der Geräteklassen nach `Logo8Update1` (Felder und `serialVersionUID`) | nur aus einer unverschlüsselten Datei ablesbar, bisher keine bekannt |
 
 ## Umgang mit V8.3 und neuer
 
 Ziel ist, neuere Geräte und Funktionen **über unverschlüsselte Dateien** zu unterstützen, die LOGO!Soft selbst schreibt.
 Entschlüsseln, Schlüssel suchen oder LOGO!Soft dekompilieren gehört nicht dazu.
+
+Stand 25.12.2026: Kein geprüfter Dateityp für Geräte ab 8.3 ist offen lesbar. Eine eigene Datei mit neuerem Gerät lässt sich deshalb nicht
+bauen, weil für die Geräteklasse Felder und Kennung fehlen. Weg für neuere Geräte: als V8.2 erzeugen, in LOGO!Soft öffnen, Gerät umstellen.

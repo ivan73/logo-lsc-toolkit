@@ -65,7 +65,7 @@ Alle Funktionsnamen stehen in `logolsc/daten.py`.
 | Wochen-, Jahres-, astronomische Uhr | nur mit Vorgabewerten |
 | Meldetext, PI-Regler, Arithmetik, MUX, UDF | nur lesbar |
 
-Alle Beispiele außer `komparator` liefen mit gleicher Schaltung und gleichen Werten in der Simulation von LOGO!Soft.
+Alle Beispiele liefen mit gleicher Schaltung und gleichen Werten in der Simulation von LOGO!Soft.
 Die Dateien in `beispiele/` wurden danach mit den bereinigten Vorlagen neu erzeugt.
 
 ## Neue Blöcke ergänzen
