@@ -22,12 +22,13 @@ Widerlegtes nicht löschen, sondern auf **widerlegt** setzen und den neuen Befun
 | 10 | Ziel eines Parameterverweises ist `fReferenceItem.fParameter.fBlock` | gelesen |
 | 11 | UDF-Ausgänge laufen über `DeputyBlock` | gelesen |
 | 12 | Unverschlüsselte Dateien mit Programmversion 8.3 bis 9.0 entstehen durch „Speichern als V8.2“ | an eigenen Dateien gelesen, als Erklärung für fremde vermutet |
-| 13 | Einheit einer Zeit ist die Klasse von `fParamTime`, Stunden ebenfalls in Millisekunden | Minuten gelesen, Stunden vermutet |
-| 14 | Relais, Merker, Zähler, Schwellwert und Verstärker lassen sich aus älteren Dateien übernehmen | vermutet, Test in LOGO!Soft offen |
-| 15 | Feldnummern in `fBlockResource`: M 10, AI 11, AM 16, X 20 | gelesen (LOGO! 7), für LOGO! 8 vermutet |
+| 13 | Einheit einer Zeit ist die Klasse von `fParamTime`, Stunden ebenfalls in Millisekunden | Minuten simuliert, Stunden vermutet |
+| 14 | Relais, Merker, Zähler, Schwellwert und Verstärker lassen sich aus älteren Dateien übernehmen | simuliert |
+| 15 | Feldnummern in `fBlockResource`: M 10, AI 11, AM 16, X 20 | M, AI, AM mit LOGO! 8 simuliert, X gelesen |
 | 16 | Geräte einer Datei auf eine höhere Version umstellen geht in LOGO!Soft immer, zurück nur ohne neuere Funktionen | Angabe eines Anwenders aus der Praxis |
 | 17 | Ein V8.2-Export aus V9.0 benutzt schon das Datenmodell von V9.0. Felder neuerer Geräte sind vorhanden, aber leer (`null`), zum Beispiel `cloudTransferSetting`, `lcdMessageGlobalInfo`, `tagTableInfo`, `watchTableInfo` | gelesen |
 | 18 | Das Gerät ist eine Klasse in `fHardware`. Jedes neuere Gerät erbt vom älteren: ... `Logo6` → `Logo7` → `Logo8` → `Logo8Update1` | gelesen |
+| 19 | Komparator, Remanenz und eigene Treppenlichtzeiten schreiben | vermutet, Test in LOGO!Soft offen |
 
 ## Offene Fragen
 

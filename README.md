@@ -61,7 +61,7 @@ Alle Funktionsnamen stehen in `logolsc/daten.py`.
 | Ein-, Aus-, Ein-/Aus-, speichernde Einschaltverzögerung, Wischrelais, Impulsgeber | erzeugbar, s, m und h, Remanenz |
 | Treppenlicht, Zufallsgenerator | erzeugbar mit Zeiten, neue Zeiten noch nicht simuliert |
 | Komfortschalter, flankengetriggertes Wischrelais, Stoppuhr | nur mit Vorgabewerten |
-| Selbsthalterelais, Stromstoßrelais, Merker, Zähler, Analogeingang, Analogmerker, Schwellwert, Komparator, Verstärker | Code fertig, Vorlage fehlt noch |
+| Selbsthalterelais, Stromstoßrelais, Merker, Zähler, Analogeingang, Analogmerker, Schwellwert, Komparator, Verstärker | Code fertig und bis auf den Komparator simuliert, Vorlage fehlt noch |
 | Wochen-, Jahres-, astronomische Uhr | nur mit Vorgabewerten |
 | Meldetext, PI-Regler, Arithmetik, MUX, UDF | nur lesbar |
 
