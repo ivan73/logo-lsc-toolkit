@@ -35,7 +35,6 @@ Widerlegtes nicht löschen, sondern auf **widerlegt** setzen und den neuen Befun
 | Frage | Was hilft |
 |---|---|
 | Wie sind Werte von Wochen-, Jahres- und astronomischer Uhr kodiert? | V8.2-Datei mit eingestellten, bekannten Werten |
-| Vorlagen für Relais, Merker, Zähler, Schwellwert, Komparator, Verstärker fehlen im Repo (Code ist fertig) | V8.2-Datei mit je einem Block |
 | Meldetext, PI-Regler, Arithmetik, MUX schreiben | V8.2-Datei mit bekannten Werten |
 | Bedeutung der zweiten Zahl im Kopf und von `fAllocatedTimer`, `fData`, `fParameter` | Dateien vergleichen, die sich in genau einem Punkt unterscheiden |
 | Aufbau von `.lld`, `.lnp`, `.mnp` | kleine Beispieldateien |

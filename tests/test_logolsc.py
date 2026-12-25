@@ -21,7 +21,7 @@ class Test(unittest.TestCase):
                 self.assertEqual(dumps(d.kopf, d.oben), fh.read(), p)
 
     def test_beispiele_aktuell_und_sauber(self):
-        for n in ("staffelanlauf", "stern_dreieck", "zeitfunktionen"):
+        for n in ("staffelanlauf", "stern_dreieck", "zeitfunktionen", "relais_analog", "komparator"):
             with tempfile.TemporaryDirectory() as t:
                 ziel = os.path.join(t, "x.lsc")
                 importlib.import_module("beispiele." + n).baue().speichere(ziel)

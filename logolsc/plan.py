@@ -9,7 +9,7 @@ from .stream import (Obj, lade, schreibe, feld, setze, klasse, elemente, text)
 
 VORLAGEN = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "vorlagen")
 BASIS = "timer.lsc"
-BIBLIOTHEK = ["grundfunktionen.lsc", "zeitfunktionen.lsc", "eingaenge.lsc"]
+BIBLIOTHEK = ["grundfunktionen.lsc", "zeitfunktionen.lsc", "eingaenge.lsc", "relais_analog.lsc"]
 
 
 
