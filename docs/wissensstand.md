@@ -42,7 +42,7 @@ Widerlegtes nicht löschen, sondern auf **widerlegt** setzen und den neuen Befun
 | 30 | Kontaktpläne schreiben: Schließer, Öffner, Parallelzweige, Spule, negierte Spule, Merker, Einschaltverzögerung | simuliert |
 | 31 | Wochenschaltuhr: Tage und Zeiten der Nocken, siehe [format.md](format.md) | gelesen, Schreiben noch nicht simuliert |
 | 32 | Meldetext: feste Texte, Nummer und Priorität | gelesen, Schreiben noch nicht simuliert |
-| 33 | Platzhalter im Meldetext: Code 21 = Blockparameter, 20 = Zustand eines Ein-/Ausgangs | vermutet |
+| 33 | Platzhalter im Meldetext: Code 21 = Blockparameter, 20 = Zustand eines Ein-/Ausgangs | an je einem Beispiel in LOGO!Soft geprüft, Bedeutung der folgenden Zahlen vermutet |
 | 34 | Uhr-Blöcke enthalten im `SimpleDateFormat` den Erstellzeitpunkt der Datei und die Zeitzone | gelesen |
 
 ## Offene Fragen

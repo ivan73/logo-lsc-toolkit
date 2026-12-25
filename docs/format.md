@@ -97,7 +97,12 @@ müssen dazu passen: innerer Wert × Gain / 100 + Offset. Schwellen stehen doppe
 32 Zeichencodes (ISO 8859-1, mit Leerzeichen aufgefüllt), danach Nullen.
 
 Platzhalter für Werte stehen als Steuercodes im Text: 21 leitet einen Blockparameter ein, 20 den Zustand eines
-Ein- oder Ausgangs, dessen zwei Texte in `fIONameInfo` liegen. Die folgenden Zahlen sind noch nicht gesichert.
+Ein- oder Ausgangs, dessen zwei Texte (je 8 Zeichen) in `fIONameInfo` liegen. Bekannte Beispiele:
+
+| Codes | Anzeige in LOGO!Soft | Deutung der Zahlen (vermutet) |
+|---|---|---|
+| `21, 10, 1, 0` | B001, Einschaltzeit einer Wochenschaltuhr | Block (B001 = 10), Parameter, 0 |
+| `20, 0, 6, 0, 0, 0, 0, 0` | Zustand von I1, Texte für 0 und 1 | Schlüssel in `fIONameInfo`, Art (6 = Eingang I), Nummer ab 0 |
 
 ### Blöcke aus älteren Dateien
 
