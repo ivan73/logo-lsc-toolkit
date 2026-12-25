@@ -38,6 +38,8 @@ Widerlegtes nicht löschen, sondern auf **widerlegt** setzen und den neuen Befun
 | 26 | Kontaktplan `.lld`, als V8.2 gespeichert, ist offen und bytegleich wieder schreibbar. Gleicher Aufbau wie `.lsc`, dazu eigene KOP-Klassen, siehe [format.md](format.md) | gelesen |
 | 27 | `.lgo` ist reiner Text (Windows-1252, eine Angabe je Zeile), auch bei Gerät 9: Zahlen, dann Texte wie Merkernamen | gelesen |
 | 28 | `.lgo` ist das alte Format von LOGO!Soft Standard, ohne Blockpositionen und laut Hilfe für 0BA8 und neuer nicht unterstützt | Siemens-Hilfe 04/2026, S. 60 und 62, zitiert nach SmailG/plc-programming |
+| 29 | Eine für Gerät 9 gespeicherte `.lgo` wird beim Öffnen zu Gerät 0BA1, die Blockpositionen fehlen. Als Weg zu neueren Geräten unbrauchbar | in LOGO!Soft geprüft |
+| 30 | Kontaktpläne schreiben: Schließer, Öffner, Parallelzweige, Spule, negierte Spule, Merker, Einschaltverzögerung | nachgerechnet, Test in LOGO!Soft offen |
 
 ## Offene Fragen
 
@@ -46,8 +48,7 @@ Widerlegtes nicht löschen, sondern auf **widerlegt** setzen und den neuen Befun
 | Wie sind Werte von Wochen-, Jahres- und astronomischer Uhr kodiert? | V8.2-Datei mit eingestellten, bekannten Werten |
 | Meldetext, PI-Regler, Arithmetik, MUX schreiben | V8.2-Datei mit bekannten Werten |
 | Bedeutung der zweiten Zahl im Kopf und von `fAllocatedTimer`, `fData`, `fParameter` | Dateien vergleichen, die sich in genau einem Punkt unterscheiden |
-| Kontaktplan schreiben: Öffner, parallele Zweige, Merker, Zeiten | V8.2-`.lld` mit diesen Elementen |
-| Lässt sich eine `.lgo` für Gerät 8 oder neuer wieder öffnen, und bleibt die Schaltung erhalten? | speichern, schließen, wieder öffnen |
+| Kontaktplan: Kommentare, weitere Zeiten, Zähler und andere Funktionen | V8.2-`.lld` mit diesen Elementen |
 | Aufbau von `.lnp`, `.mnp` | kleine Beispieldateien |
 | Ist `.lma` für Gerät 8.2 oder älter lesbar? | UDF mit solchem Gerät speichern |
 | Aufbau der Geräteklassen nach `Logo8Update1` (Felder und `serialVersionUID`) | nur aus einer unverschlüsselten Datei ablesbar, bisher keine bekannt |

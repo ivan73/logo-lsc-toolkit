@@ -14,7 +14,7 @@ LEEREN = {"fCompany", "fCompanyLogo", "fCustomer", "fInstallationName", "fProjec
           "fProgramName", "fDiagramNumber", "fComment", "fChecked", "fChangeComment",
           "fStorePath", "udfFilePath", "deviceName", "masterIP"}
 NAME = {"fCreator", "fUser"}
-KLASSEN = {"DrawingProperties", "DrawingHistoryEntry", "LogoDrawing", "UDFBlock"}
+KLASSEN = {"DrawingProperties", "DrawingHistoryEntry", "LogoDrawing", "LogoDrawingKOP", "UDFBlock"}
 PFAD = re.compile(r"^([A-Za-z]:\\|\\\\|/home/|/Users/)")
 ZEIT = (946684800000).to_bytes(8, "big")   # 01.01.2000
 

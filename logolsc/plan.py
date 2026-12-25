@@ -49,8 +49,10 @@ def _name(name):
 class Plan:
     """Neuer Funktionsplan. weitere: zusätzliche .lsc-Dateien (V8.2) als Quelle für Musterblöcke."""
 
+    basisdatei = BASIS
+
     def __init__(self, weitere=()):
-        self.basis = lade(os.path.join(VORLAGEN, BASIS))
+        self.basis = lade(os.path.join(VORLAGEN, self.basisdatei))
         dateien = [self.basis] + [lade(os.path.join(VORLAGEN, d)) for d in BIBLIOTHEK]
         dateien += [lade(p) for p in weitere]
         self._vereinheitliche(dateien)
@@ -75,9 +77,8 @@ class Plan:
     def _vereinheitliche(self, dateien):
         """Klassen, Enums, Schaltplan und Hardware aller Vorlagen zusammenführen."""
         kl, en = {}, {}
-        ist = lambda o, n: o.k == "obj" and o.cd.name == n
-        wd = "DE.siemens.ad.logo.model.WiringDiagram"
-        self.wd = next(o for o in self.basis.alle if ist(o, wd))
+        ist_wd = lambda o: o.k == "obj" and klasse(o) in ("WiringDiagram", "WiringDiagramKop")
+        self.wd = next(o for o in self.basis.alle if ist_wd(o))
         self.hw = feld(self.wd, "fHardware")
         for d in dateien:
             for o in d.alle:
@@ -94,7 +95,7 @@ class Plan:
                 return kl[v.name]
             if v.k == "enum":
                 return en[v.cd.name, v.v.v]
-            if ist(v, wd):
+            if ist_wd(v):
                 return self.wd
             if v.k == "obj" and ".hardware." in v.cd.name:
                 return self.hw
@@ -124,6 +125,9 @@ class Plan:
                         setze(o, "fReferenceItem", None)
                     if n.endswith("InBlockConnector"):
                         setze(o, "fPreviousConnector", None)
+                        if feld(o, "fPreviousConnectors") is not None:
+                            _fuelle(feld(o, "fPreviousConnectors"), [])
+                            setze(o, "fMultiConnection", False)
                     elif n.endswith("OutBlockConnector"):
                         setze(o, "fNextConnectors", feld(o, "fNextConnectors"))
                         if feld(o, "fNextConnectors") is not None:

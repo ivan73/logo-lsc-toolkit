@@ -113,17 +113,27 @@ UDFs haben eigene Nummern, B2 und UDF 2 können gleichzeitig vorkommen.
 
 ## Kontaktplan (.lld)
 
-Rahmen und Kopf wie bei `.lsc`. Abgelesen an der kleinsten Schaltung: I1 als Kontakt auf Q1 als Spule.
+Rahmen und Kopf wie bei `.lsc`.
 
 | Objekt | Rolle |
 |---|---|
 | `LogoDrawingKOP`, `WiringDiagramKop` | ersetzen `LogoDrawing` und `WiringDiagram` |
-| `LeftPowerRailBlock`, `LeftPowerRailFigure` | linke Stromschiene, erstes Zeichenobjekt |
-| `ContactBlock` | Kontakt. `fValueSourceInConnector` zeigt auf die Klemme (`InputBlock`) |
-| `CoilBlock` | Spule. `fReferencedOutputBlock` zeigt auf die Klemme (`OutputBlock`) |
+| `LeftPowerRailBlock`, `LeftPowerRailFigure` | linke Stromschiene, erstes Zeichenobjekt, nicht in `fBlockVector` |
+| `ContactBlock`, `NegativContactBlock` | Schließer und Öffner. `fNumberPrefix` (`I`, `Q`, `M`, `T`) und `fBlockNumber` nennen die Klemme |
+| `CoilBlock`, `NegativCoilBlock` | Spule und negierte Spule. `fReferencedOutputBlock` zeigt auf `OutputBlock` oder `MarkerBlock` |
+| `OnDelayBlock` | wie im Funktionsplan, aber mit `fBlockNumberPrefix` = `T` |
 
-Leitungen laufen Stromschiene → Kontakt → Spule. Die Klemmen selbst werden nicht gezeichnet und stehen nicht in `fBlockVector`.
-In `fBlockResource` sind alle Klemmen als belegt markiert.
+**Woher ein Kontakt seinen Wert hat:** `fValueSourceInConnector.fPreviousConnector` zeigt bei I auf einen gemeinsamen `InputBlock`,
+bei Q und M auf den Ausgang der **Spule**, bei T auf den Ausgang des Zeitglieds. Der Ausgang dort führt den Kontakt in
+`fNextConnectors`.
+
+**Parallelzweige:** Enden mehrere Zweige an einem Eingang, steht der erste in `fPreviousConnector`, alle zusammen stehen in
+`fPreviousConnectors`, und `fMultiConnection` ist `true`.
+
+In `fBlockResource` sind alle Klemmen als belegt markiert. Bei B (Index 0) zählen die Zeitglieder.
+
+Raster: Spalten bei x = 101, 196, 291, 386, 481, Zeilen ab y = 108 alle 95. Leitung von der Schiene beginnt bei x = 24.
+Ihr Anfang ist ein `ShortestDistanceConnector` mit `fRequestionPoint`.
 
 ## Zeichnen
 

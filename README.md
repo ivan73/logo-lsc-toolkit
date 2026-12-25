@@ -4,7 +4,7 @@
 (unencrypted, up to V8.2). Built as shared knowledge for AI assistants and humans. Documentation is in German.
 AI agents: start with [AGENTS.md](AGENTS.md).*
 
-Siemens-LOGO!-Programme (`.lsc`, Funktionsplan) ohne LOGO!Soft lesen, prüfen und erzeugen.
+Siemens-LOGO!-Programme (`.lsc` Funktionsplan, `.lld` Kontaktplan) ohne LOGO!Soft lesen, prüfen und erzeugen.
 Gedacht als gemeinsamer Wissensspeicher für KI-Assistenten und alle, die mit LOGO! arbeiten.
 Reines Python ab 3.9, keine Pakete nötig (Pillow nur für Bilder).
 
@@ -44,6 +44,8 @@ p.leitung("I1", "B1").leitung("B1", "Q1")
 p.speichere("licht.lsc")
 ```
 
+Funktionsplan (`Plan`):
+
 - `leitung(von, nach, eingang)`: Eingang als Nummer ab 1 oder als Name (`"Trg"`, `"S"`, `"R"`, `"Cnt"`, `"Ax"`), dazu `negiert=True`.
 - `zeiten` in Millisekunden bis 99:59 h, die Einheit wird passend gewählt. `remanent=True` schaltet Remanenz ein.
 - `werte` für Zähler, Schwellwert, Komparator, Verstärker und Stromstoßrelais, siehe `Plan.block`.
@@ -51,6 +53,20 @@ p.speichere("licht.lsc")
 - `Plan(weitere=["eigene.lsc"])` holt Musterblöcke aus einer eigenen Datei, ohne sie ins Repo zu legen.
 
 Alle Funktionsnamen stehen in `logolsc/daten.py`.
+
+Kontaktplan (`Kontaktplan`), Elemente im Raster aus Zeile und Spalte:
+
+```python
+from logolsc import Kontaktplan
+from logolsc.kontaktplan import SCHIENE
+
+p = Kontaktplan()
+stopp, start, halten = p.kontakt("I1", 0, 0), p.kontakt("I2", 0, 1), p.kontakt("Q1", 1, 1)
+motor = p.spule("Q1", 0)
+p.pfad(SCHIENE, stopp, start, motor)   # Hauptpfad
+p.pfad(stopp, halten, motor)           # Selbsthaltung parallel zu I2
+p.speichere("motor.lld")
+```
 
 ## Stand
 
@@ -63,9 +79,10 @@ Alle Funktionsnamen stehen in `logolsc/daten.py`.
 | Komfortschalter, flankengetriggertes Wischrelais, Stoppuhr | nur mit Vorgabewerten |
 | Selbsthalterelais, Stromstoßrelais, Merker, Zähler, Analogeingang, Analogmerker, Schwellwert, Komparator, Verstärker | erzeugbar |
 | Wochen-, Jahres-, astronomische Uhr | nur mit Vorgabewerten |
+| Kontaktplan: Kontakte, Parallelzweige, Spulen, Merker, Einschaltverzögerung | erzeugbar, noch nicht in LOGO!Soft simuliert |
 | Meldetext, PI-Regler, Arithmetik, MUX, UDF | nur lesbar |
 
-Alle Beispiele liefen mit gleicher Schaltung und gleichen Werten in der Simulation von LOGO!Soft.
+Alle Funktionspläne liefen mit gleicher Schaltung und gleichen Werten in der Simulation von LOGO!Soft.
 Die Dateien in `beispiele/` wurden danach mit den bereinigten Vorlagen neu erzeugt.
 
 ## Neue Blöcke ergänzen
