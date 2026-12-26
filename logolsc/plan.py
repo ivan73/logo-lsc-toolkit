@@ -65,6 +65,31 @@ def uhrzeit(t):
     return (int(m.group(1)) * 60 + int(m.group(2))) * 60000
 
 
+def zustand(klemme, aus="OFF", ein="ON"):
+    """Platzhalter im Meldetext: Zustand von I, Q oder M, je Text höchstens 8 Zeichen. Belegt 8 Zeichen."""
+    return ("zustand", klemme, aus, ein)
+
+
+def wert(block, was=None):
+    """Platzhalter im Meldetext: Wert eines Blocks. Belegt 6 Zeichen.
+
+    EINSCHALTVERZ: aktuelle Zeit, ZAEHLER: Zählerstand, WOCHENSCHALTUHR: was = "ein" oder "aus" (Nocken 1).
+    """
+    return ("wert", block, was)
+
+
+# (Kurzname, was) -> Parameternummer. Nur, was an einer Datei aus LOGO!Soft gelesen wurde.
+MELDEWERTE = {("EINSCHALTVERZ", None): 0, ("ZAEHLER", None): 0,
+              ("WOCHENSCHALTUHR", "ein"): 1, ("WOCHENSCHALTUHR", "aus"): 2}
+MELDEKLEMMEN = {"I": 6, "Q": 7, "M": 10}
+
+
+def _latin(t, laenge, name):
+    if len(t) > laenge or any(not 32 <= ord(c) <= 255 or 127 <= ord(c) < 160 for c in t):
+        raise ValueError("%s: %r hat über %d Zeichen oder Zeichen außerhalb von ISO 8859-1" % (name, t, laenge))
+    return [ord(c) for c in t]
+
+
 def _name(name):
     m = re.fullmatch(r"(AI|AM|[BIQMX])([1-9]\d*)", name)
     if not m:
@@ -99,6 +124,7 @@ class Plan:
             if r:
                 r.v[:] = [0] * len(r.v)
         self.bloecke, self.arten, self.kommentare, self.leitungen = {}, {}, [], []
+        self.meldezustaende = 0
 
     def _vereinheitliche(self, dateien):
         """Klassen, Enums, Schaltplan und Hardware aller Vorlagen zusammenführen."""
@@ -214,6 +240,8 @@ class Plan:
                 WOCHENSCHALTUHR nocken: bis zu 3 mal (tage, ein, aus), etwa ("Mo-Fr", "07:30", "16:45").
                 None statt einer Uhrzeit heißt: dieser Nocken schaltet nur ein oder nur aus.
                 MELDETEXT zeilen: bis zu 6 Texte mit höchstens 32 Zeichen, prio 0 bis 127.
+                Statt eines Textes geht eine Liste aus Texten, zustand(...) und wert(...), etwa
+                ["Pumpe ", zustand("Q1", "Aus", "Ein")]. Die genannten Blöcke müssen schon gesetzt sein.
         """
         if name in self.bloecke:
             raise ValueError("%s gibt es schon" % name)
@@ -387,15 +415,39 @@ class Plan:
         setze(par, "fMsgNumber", nummer), setze(feld(par, "fPriority"), "value", prio)
         lin = feld(feld(par, "fMessageRTFs").v[0], "fMessageLineRTF").v
         for i, zeile in enumerate(lin):
-            t = texte[i] if i < len(texte) else ""
-            if len(t) > 32 or any(not 32 <= ord(c) <= 255 or 127 <= ord(c) < 160 for c in t):
-                raise ValueError("%s: Zeile %d hat über 32 Zeichen oder Zeichen außerhalb von ISO 8859-1" % (name, i + 1))
-            c = feld(zeile, "fContents").v
-            c[:] = [ord(x) for x in t.ljust(32)] + [0] * (len(c) - 32)
-            for f in ("fBarInfo", "fIONameInfo"):   # Platzhalter der Vorlage entfernen
-                m = feld(zeile, f)
-                m.ann["java.util.HashMap"][:] = [struct.pack(">II", 16, 0)]
-                setze(m, "threshold", 0)
+            teile = texte[i] if i < len(texte) else ""
+            codes, namen = [], []
+            for teil in [teile] if isinstance(teile, str) else teile:
+                if isinstance(teil, str):
+                    codes += _latin(teil, 32, name)
+                elif teil[0] == "zustand":
+                    pre, nr = _name(teil[1])
+                    if pre not in MELDEKLEMMEN or teil[1] not in self.bloecke:
+                        raise ValueError("%s: Zustand von %s nicht möglich oder Block noch nicht gesetzt" % (name, teil[1]))
+                    codes += [20, self.meldezustaende, MELDEKLEMMEN[pre], nr - 1, 0, 0, 0, 0]
+                    namen.append((self.meldezustaende, sum((_latin(t.ljust(8), 8, name) for t in teil[2:]), [])))
+                    self.meldezustaende += 1        # fortlaufend über alle Meldetexte
+                else:
+                    schluessel = (self.arten.get(teil[1]), teil[2])
+                    if schluessel not in MELDEWERTE:
+                        raise ValueError("%s: Wert %s von %s nicht bekannt oder Block noch nicht gesetzt" % (name, teil[2], teil[1]))
+                    nr = _name(teil[1])[1] + 9      # B001 ist intern Block 10
+                    if nr > 255:
+                        raise ValueError("%s: Werte sind nur bis B246 geprüft" % name)
+                    codes += [21, nr, MELDEWERTE[schluessel], 0, 32, 32]
+            if len(codes) > 32:
+                raise ValueError("%s: Zeile %d hat über 32 Zeichen" % (name, i + 1))
+            c = feld(zeile, "fContents")
+            c.v[:] = codes + [32] * (32 - len(codes)) + [0] * (len(c.v) - 32)
+            for f in ("fBarInfo", "fIONameInfo"):
+                m, eintraege = feld(zeile, f), []
+                for k, t in namen if f == "fIONameInfo" else ():
+                    zahl, feldtext = self._kopie(feld(par, "fPriority")), self._kopie(c)
+                    setze(zahl, "value", k)
+                    feldtext.v[:] = t
+                    eintraege += [zahl, feldtext]
+                m.ann["java.util.HashMap"][:] = [struct.pack(">II", 16, len(namen) if eintraege else 0)] + eintraege
+                setze(m, "threshold", 12 if eintraege else 0)
         return ["Prio = %d" % prio, "Quit = off", "Text1: enabled", "Text2: disabled"]
 
     @staticmethod

@@ -96,13 +96,21 @@ müssen dazu passen: innerer Wert × Gain / 100 + Offset. Schwellen stehen doppe
 `fMessageRTFs` enthält zwei `MessageText` mit je 6 Zeilen (`MessageLineRTF`). `fContents` sind 45 Zahlen:
 32 Zeichencodes (ISO 8859-1, mit Leerzeichen aufgefüllt), danach Nullen.
 
-Platzhalter für Werte stehen als Steuercodes im Text: 21 leitet einen Blockparameter ein, 20 den Zustand eines
-Ein- oder Ausgangs, dessen zwei Texte (je 8 Zeichen) in `fIONameInfo` liegen. Bekannte Beispiele:
+Platzhalter stehen als Steuercodes im Text, die Position im Feld ist die Spalte in der Anzeige:
 
-| Codes | Anzeige in LOGO!Soft | Deutung der Zahlen (vermutet) |
+| Codes | Bedeutung | Breite |
 |---|---|---|
-| `21, 10, 1, 0` | B001, Einschaltzeit einer Wochenschaltuhr | Block (B001 = 10), Parameter, 0 |
-| `20, 0, 6, 0, 0, 0, 0, 0` | Zustand von I1, Texte für 0 und 1 | Schlüssel in `fIONameInfo`, Art (6 = Eingang I), Nummer ab 0 |
+| `20, k, art, nr, 0, 0, 0, 0` | Zustand einer Klemme. `k` = Schlüssel in `fIONameInfo`, `art` = 6 für I, 7 für Q, 10 für M, `nr` ab 0 | 8 Zeichen |
+| `21, block, par, 0` | Wert eines Blocks. `block` = Blocknummer + 9 (B001 = 10) | 5 bis 6 Zeichen |
+
+`fIONameInfo` ist eine `HashMap` von `k` (`Integer`) auf 16 Zeichencodes: 8 für den Zustand 0, 8 für den Zustand 1.
+`k` läuft über alle Zeilen und Meldetexte weiter.
+
+| Block | `par` |
+|---|---|
+| Einschaltverzögerung | 0 = aktuelle Zeit |
+| Vor-/Rückwärtszähler | 0 = Zählerstand |
+| Wochenschaltuhr | 1 = Einschaltzeit, 2 = Ausschaltzeit von Nocken 1 |
 
 ### Blöcke aus älteren Dateien
 

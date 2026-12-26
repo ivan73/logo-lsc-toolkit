@@ -49,6 +49,7 @@ Funktionsplan (`Plan`):
 - `leitung(von, nach, eingang)`: Eingang als Nummer ab 1 oder als Name (`"Trg"`, `"S"`, `"R"`, `"Cnt"`, `"Ax"`), dazu `negiert=True`.
 - `zeiten` in Millisekunden bis 99:59 h, die Einheit wird passend gewählt. `remanent=True` schaltet Remanenz ein.
 - `werte` für Zähler, Schwellwert, Komparator, Verstärker, Stromstoßrelais, Wochenschaltuhr und Meldetext, siehe `Plan.block`.
+- Im Meldetext setzen `zustand("Q1", "Aus", "Ein")` und `wert("B1")` Platzhalter, siehe `beispiele/meldetext_werte.py`.
 - `pruefe()` meldet offene Eingänge, unbenutzte Ausgänge und überschrittene Grenzen der LOGO! 8.
 - `Plan(weitere=["eigene.lsc"])` holt Musterblöcke aus einer eigenen Datei, ohne sie ins Repo zu legen.
 
@@ -81,9 +82,10 @@ p.speichere("motor.lld")
 | Wochenschaltuhr, Meldetext mit festem Text | erzeugbar |
 | Jahres-, astronomische Uhr | nur mit Vorgabewerten |
 | Kontaktplan: Kontakte, Parallelzweige, Spulen, Merker, Einschaltverzögerung | erzeugbar |
-| Werte im Meldetext, PI-Regler, Arithmetik, MUX, UDF | nur lesbar |
+| Zustände (I, Q, M) und Werte (Einschaltverzögerung, Zähler, Wochenschaltuhr) im Meldetext | erzeugbar, noch nicht simuliert |
+| PI-Regler, Arithmetik, MUX, UDF | nur lesbar |
 
-Alle Beispiele liefen mit gleicher Schaltung und gleichen Werten in der Simulation von LOGO!Soft.
+Alle Beispiele außer `meldetext_werte` liefen mit gleicher Schaltung und gleichen Werten in der Simulation von LOGO!Soft.
 Die Dateien in `beispiele/` wurden danach mit den bereinigten Vorlagen neu erzeugt.
 
 ## Neue Blöcke ergänzen

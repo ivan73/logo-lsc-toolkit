@@ -42,7 +42,7 @@ Widerlegtes nicht löschen, sondern auf **widerlegt** setzen und den neuen Befun
 | 30 | Kontaktpläne schreiben: Schließer, Öffner, Parallelzweige, Spule, negierte Spule, Merker, Einschaltverzögerung | simuliert |
 | 31 | Wochenschaltuhr: Tage und Zeiten der Nocken schreiben, siehe [format.md](format.md) | simuliert |
 | 32 | Meldetext: feste Texte, Nummer und Priorität schreiben | simuliert |
-| 33 | Platzhalter im Meldetext: Code 21 = Blockparameter, 20 = Zustand eines Ein-/Ausgangs | an je einem Beispiel in LOGO!Soft geprüft, Bedeutung der folgenden Zahlen vermutet |
+| 33 | Platzhalter im Meldetext: Zustand von I, Q, M und Werte von Einschaltverzögerung, Zähler, Wochenschaltuhr, siehe [format.md](format.md) | gelesen, Schreiben noch nicht simuliert |
 | 34 | Uhr-Blöcke enthalten im `SimpleDateFormat` den Erstellzeitpunkt der Datei und die Zeitzone | gelesen |
 
 ## Offene Fragen
@@ -50,7 +50,7 @@ Widerlegtes nicht löschen, sondern auf **widerlegt** setzen und den neuen Befun
 | Frage | Was hilft |
 |---|---|
 | Wie sind Werte von Jahres- und astronomischer Uhr kodiert? | V8.2-Datei mit eingestellten, bekannten Werten |
-| Aufbau der Platzhalter im Meldetext (Werte, Zeiten, Balken) | V8.2-Dateien mit je einem bekannten Platzhalter |
+| Weitere Platzhalter im Meldetext: Datum, Uhrzeit, Balken, Analogwerte, andere Blöcke, Blöcke ab B247 | V8.2-Dateien mit bekannten Platzhaltern |
 | PI-Regler, Arithmetik, MUX schreiben | V8.2-Datei mit bekannten Werten |
 | Bedeutung der zweiten Zahl im Kopf und von `fAllocatedTimer`, `fData`, `fParameter` | Dateien vergleichen, die sich in genau einem Punkt unterscheiden |
 | Kontaktplan: Kommentare, weitere Zeiten, Zähler und andere Funktionen | V8.2-`.lld` mit diesen Elementen |

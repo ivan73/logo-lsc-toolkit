@@ -5,7 +5,7 @@ import os
 import tempfile
 import unittest
 
-from logolsc import Plan, lade, dumps, feld, VerschluesseltError
+from logolsc import Plan, lade, dumps, feld, wert, zustand, VerschluesseltError
 from logolsc.plan import zeit_text, tage_liste
 from logolsc.anonym import funde
 from logolsc.kontaktplan import Kontaktplan, SCHIENE
@@ -53,7 +53,7 @@ class Test(unittest.TestCase):
                 self.assertEqual(dumps(d.kopf, d.oben), fh.read(), p)
 
     def test_beispiele_aktuell_und_sauber(self):
-        for n in ("staffelanlauf", "stern_dreieck", "zeitfunktionen", "relais_analog", "komparator", "wochenschaltuhr"):
+        for n in ("staffelanlauf", "stern_dreieck", "zeitfunktionen", "relais_analog", "komparator", "wochenschaltuhr", "meldetext_werte"):
             with tempfile.TemporaryDirectory() as t:
                 ziel = os.path.join(t, "x.lsc")
                 importlib.import_module("beispiele." + n).baue().speichere(ziel)
@@ -154,6 +154,28 @@ class Test(unittest.TestCase):
         self.assertEqual(sorted((feld(x, "fMsgNumber"), feld(feld(x, "fPriority"), "value")) for x in m), [(0, 5), (1, 1)])
         texte = ["".join(map(chr, feld(z, "fContents").v[:32])).rstrip() for z in kl("MessageLineRTF")]
         self.assertEqual([x for x in texte if x], ["Pumpe läuft", "Automatik", "Pumpe steht", "Sperrzeit"])
+
+    def test_meldetext_platzhalter(self):
+        with tempfile.TemporaryDirectory() as t:
+            ziel = os.path.join(t, "x.lsc")
+            p = importlib.import_module("beispiele.meldetext_werte").baue()
+            self.assertEqual(p.pruefe(), ([], []))
+            p.speichere(ziel)
+            d = lade(ziel)
+        z = [o for o in d.alle if o.k == "obj" and o.cd.name.endswith(".MessageLineRTF")]
+        codes = [feld(x, "fContents").v for x in z]
+        self.assertTrue(all(len(c) == 45 for c in codes))
+        self.assertEqual([c[8:16] for c in codes[:2]], [[20, 0, 7, 0, 0, 0, 0, 0], [20, 1, 10, 0, 0, 0, 0, 0]])
+        self.assertEqual([c[8:12] for c in codes[2:6]], [[21, 10, 0, 0], [21, 11, 0, 0], [21, 12, 1, 0], [21, 12, 2, 0]])
+        m = feld(z[1], "fIONameInfo").ann["java.util.HashMap"]
+        self.assertEqual((m[0], feld(m[1], "value")), (bytes([0, 0, 0, 16, 0, 0, 0, 1]), 1))
+        self.assertEqual("".join(map(chr, m[2].v)), "gesperrtfrei    ")
+
+    def test_meldetext_platzhalter_fehler(self):
+        for zeile in ([zustand("Q1")], [zustand("I1", "zu langer Text")], [wert("B9")], [wert("B1")],
+                      ["x" * 25, zustand("I1")]):
+            p = Plan().block("I1").block("B1", "UND")
+            self.assertRaises(ValueError, p.block, "B2", "MELDETEXT", werte=dict(zeilen=[zeile]))
 
     def test_uhr_falsche_eingaben(self):
         for i, n in enumerate(([("Mo-Fr", "16:00", "07:00")], [("Montag", "07:00", "08:00")], [("Mo", "24:00", None)],
