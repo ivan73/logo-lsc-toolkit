@@ -71,7 +71,7 @@ def zustand(klemme, aus="OFF", ein="ON"):
 
 
 def wert(block, was=None):
-    """Platzhalter im Meldetext: Wert eines Blocks. Belegt 6 Zeichen.
+    """Platzhalter im Meldetext: Wert eines Blocks. Belegt 6 Zeichen, Uhrzeiten 5.
 
     EINSCHALTVERZ: aktuelle Zeit, ZAEHLER: Zählerstand, WOCHENSCHALTUHR: was = "ein" oder "aus" (Nocken 1).
     """
@@ -124,7 +124,7 @@ class Plan:
             if r:
                 r.v[:] = [0] * len(r.v)
         self.bloecke, self.arten, self.kommentare, self.leitungen = {}, {}, [], []
-        self.meldezustaende = 0
+        self.meldezustaende, self.lange_zeilen = 0, []
 
     def _vereinheitliche(self, dateien):
         """Klassen, Enums, Schaltplan und Hardware aller Vorlagen zusammenführen."""
@@ -434,9 +434,14 @@ class Plan:
                     nr = _name(teil[1])[1] + 9      # B001 ist intern Block 10
                     if nr > 255:
                         raise ValueError("%s: Werte sind nur bis B246 geprüft" % name)
-                    codes += [21, nr, MELDEWERTE[schluessel], 0, 32, 32]
+                    codes += [21, nr, MELDEWERTE[schluessel], 0, 32] + [32] * (schluessel[0] != "WOCHENSCHALTUHR")
             if len(codes) > 32:
                 raise ValueError("%s: Zeile %d hat über 32 Zeichen" % (name, i + 1))
+            while codes and codes[-1] == 32 and not namen and isinstance(teile, str):
+                codes.pop()
+            if len(codes) > 16:
+                self.lange_zeilen.append("%s: Zeile %d hat %d Zeichen, am LOGO!-Display sind 16 sichtbar, am TD 20"
+                                         % (name, i + 1, len(codes)))
             c = feld(zeile, "fContents")
             c.v[:] = codes + [32] * (32 - len(codes)) + [0] * (len(c.v) - 32)
             for f in ("fBarInfo", "fIONameInfo"):
@@ -572,7 +577,7 @@ class Plan:
                                ("Remanenzbytes", rem, MAX_REMANENZ)):
             if ist > max_:
                 fehler.append("Zu viele %s: %d von %d" % (was, ist, max_))
-        return fehler, hinweise
+        return fehler, hinweise + self.lange_zeilen
 
     def speichere(self, pfad):
         fehler, _ = self.pruefe()

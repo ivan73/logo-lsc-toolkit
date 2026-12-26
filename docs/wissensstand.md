@@ -42,7 +42,7 @@ Widerlegtes nicht löschen, sondern auf **widerlegt** setzen und den neuen Befun
 | 30 | Kontaktpläne schreiben: Schließer, Öffner, Parallelzweige, Spule, negierte Spule, Merker, Einschaltverzögerung | simuliert |
 | 31 | Wochenschaltuhr: Tage und Zeiten der Nocken schreiben, siehe [format.md](format.md) | simuliert |
 | 32 | Meldetext: feste Texte, Nummer und Priorität schreiben | simuliert |
-| 33 | Platzhalter im Meldetext: Zustand von I, Q, M und Werte von Einschaltverzögerung, Zähler, Wochenschaltuhr, siehe [format.md](format.md) | gelesen, Schreiben noch nicht simuliert |
+| 33 | Platzhalter im Meldetext: Zustand von I, Q, M und Werte von Einschaltverzögerung, Zähler, Wochenschaltuhr schreiben, siehe [format.md](format.md) | simuliert |
 | 34 | Uhr-Blöcke enthalten im `SimpleDateFormat` den Erstellzeitpunkt der Datei und die Zeitzone | gelesen |
 
 ## Offene Fragen

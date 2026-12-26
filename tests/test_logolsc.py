@@ -166,10 +166,15 @@ class Test(unittest.TestCase):
         codes = [feld(x, "fContents").v for x in z]
         self.assertTrue(all(len(c) == 45 for c in codes))
         self.assertEqual([c[8:16] for c in codes[:2]], [[20, 0, 7, 0, 0, 0, 0, 0], [20, 1, 10, 0, 0, 0, 0, 0]])
-        self.assertEqual([c[8:12] for c in codes[2:6]], [[21, 10, 0, 0], [21, 11, 0, 0], [21, 12, 1, 0], [21, 12, 2, 0]])
+        self.assertEqual([c[8:12] for c in codes[2:6]], [[21, 10, 0, 0], [11, 0, 0, 32], [21, 12, 1, 0], [21, 12, 2, 0]])
         m = feld(z[1], "fIONameInfo").ann["java.util.HashMap"]
         self.assertEqual((m[0], feld(m[1], "value")), (bytes([0, 0, 0, 16, 0, 0, 0, 1]), 1))
         self.assertEqual("".join(map(chr, m[2].v)), "gesperrtfrei    ")
+
+    def test_meldetext_zeilenlaenge(self):
+        for zeile, anzahl in (("x" * 16, 0), ("x" * 17, 1)):
+            p = Plan().block("I1").block("B1", "MELDETEXT", 100, werte=dict(zeilen=[zeile])).leitung("I1", "B1", "En")
+            self.assertEqual(len(p.pruefe()[1]), anzahl)
 
     def test_meldetext_platzhalter_fehler(self):
         for zeile in ([zustand("Q1")], [zustand("I1", "zu langer Text")], [wert("B9")], [wert("B1")],

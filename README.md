@@ -82,10 +82,10 @@ p.speichere("motor.lld")
 | Wochenschaltuhr, Meldetext mit festem Text | erzeugbar |
 | Jahres-, astronomische Uhr | nur mit Vorgabewerten |
 | Kontaktplan: Kontakte, Parallelzweige, Spulen, Merker, Einschaltverzögerung | erzeugbar |
-| Zustände (I, Q, M) und Werte (Einschaltverzögerung, Zähler, Wochenschaltuhr) im Meldetext | erzeugbar, noch nicht simuliert |
+| Zustände (I, Q, M) und Werte (Einschaltverzögerung, Zähler, Wochenschaltuhr) im Meldetext | erzeugbar |
 | PI-Regler, Arithmetik, MUX, UDF | nur lesbar |
 
-Alle Beispiele außer `meldetext_werte` liefen mit gleicher Schaltung und gleichen Werten in der Simulation von LOGO!Soft.
+Alle Beispiele liefen mit gleicher Schaltung und gleichen Werten in der Simulation von LOGO!Soft.
 Die Dateien in `beispiele/` wurden danach mit den bereinigten Vorlagen neu erzeugt.
 
 ## Neue Blöcke ergänzen

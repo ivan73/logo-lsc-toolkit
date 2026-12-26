@@ -101,10 +101,11 @@ Platzhalter stehen als Steuercodes im Text, die Position im Feld ist die Spalte 
 | Codes | Bedeutung | Breite |
 |---|---|---|
 | `20, k, art, nr, 0, 0, 0, 0` | Zustand einer Klemme. `k` = Schlüssel in `fIONameInfo`, `art` = 6 für I, 7 für Q, 10 für M, `nr` ab 0 | 8 Zeichen |
-| `21, block, par, 0` | Wert eines Blocks. `block` = Blocknummer + 9 (B001 = 10) | 5 bis 6 Zeichen |
+| `21, block, par, 0` | Wert eines Blocks. `block` = Blocknummer + 9 (B001 = 10) | Uhrzeit 5, Zeit und Zählerstand 6 Zeichen, Zählerstand rechtsbündig |
 
 `fIONameInfo` ist eine `HashMap` von `k` (`Integer`) auf 16 Zeichencodes: 8 für den Zustand 0, 8 für den Zustand 1.
 `k` läuft über alle Zeilen und Meldetexte weiter.
+Von 32 Zeichen je Zeile zeigt die Simulation am LOGO!-Display 16 und am LOGO! TD 20.
 
 | Block | `par` |
 |---|---|

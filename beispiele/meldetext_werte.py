@@ -18,9 +18,9 @@ def baue():
         ["Pumpe   ", zustand("Q1", "Aus", "Ein")],
         ["Uhr     ", zustand("M1", "gesperrt", "frei")],
         ["Zeit    ", wert("B1")],
-        ["Zähler  ", wert("B2"), "Stk"],
-        ["Ein um  ", wert("B3", "ein"), "Uhr"],
-        ["Aus um  ", wert("B3", "aus"), "Uhr"]]))
+        ["Zähler ", wert("B2"), "Stk"],
+        ["Ein um  ", wert("B3", "ein"), " h"],
+        ["Aus um  ", wert("B3", "aus"), " h"]]))
     p.leitung("I1", "B1", "Trg").leitung("B1", "Q1").leitung("I2", "B2", "Cnt").leitung("B2", "Q2")
     p.leitung("B3", "M1").leitung("I3", "B4", "En")
     return p
